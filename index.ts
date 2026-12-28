@@ -1192,10 +1192,11 @@ export default function (pi: ExtensionAPI) {
     scheduleSaveStats(statsSnapshot());
 
     // R2: 计算一次，复用于状态栏与历史；底栏是**当前模型**口径
-    ctx.ui.setStatus(
-      "cache",
-      `cache ${calcHitRate(bucket.cacheRead, bucket.input).toFixed(1)}% · ${bucket.turns}t`,
-    );
+    // Footer status line disabled.
+    // ctx.ui.setStatus(
+    //   "cache",
+    //   `cache ${calcHitRate(bucket.cacheRead, bucket.input).toFixed(1)}% · ${bucket.turns}t`,
+    // );
 
     // 趋势图保持全部模型累计口径（与底栏的单模型口径不同，标题已标注）
     const totals = sumStats(buckets.values());
